@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmileCare Dental Studio | Veera Dentistree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #173b45;
+      --deep: #004e5a;
+      --teal: #167d8d;
+      --slate: #64748b;
+      --border: #dae4e7;
+      --mint: #dff4f3;
+      --bg: #f9fcfd;
+      --white: #ffffff;
+      --shadow: 0 1px 1px rgba(0,0,0,0.05), 0 10px 30px rgba(23,59,69,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+      background: linear-gradient(180deg, #f9fcfd 0%, #fbfdff 50%, #f9fcfd 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal; font-style: normal; font-size: 24px;
+      line-height: 1; display: inline-block; white-space: nowrap;
+      -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga';
+      vertical-align: middle;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    section { padding: 80px 0; }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.8px;
+      text-transform: uppercase; color: var(--deep); margin-bottom: 12px;
+    }
+    .eyebrow.teal { color: var(--teal); }
+    h1 { font-size: 52px; font-weight: 700; letter-spacing: -1px; line-height: 1.15; }
+    h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; }
+    h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+    h1 span, h2 span { color: var(--teal); }
+    .lead { font-size: 17px; color: var(--slate); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .section-head p { color: var(--slate); margin-top: 16px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 9999px; font-weight: 600; font-size: 15px;
+      border: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--teal); color: #fff; box-shadow: 0 8px 20px rgba(22,125,141,0.3); }
+    .btn-primary:hover { background: var(--deep); }
+    .btn-outline { background: #fff; color: var(--dark); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-sm { padding: 10px 20px; font-size: 14px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff; border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1200px; margin: 0 auto; }
+    .brand { font-weight: 600; font-size: 18px; color: var(--dark); display: flex; align-items: center; gap: 8px; }
+    .brand .material-symbols-outlined { color: var(--deep); font-size: 28px; font-weight: 700; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 15px; font-weight: 600; color: var(--slate); transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .phone { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; color: var(--dark); }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--dark); }
+
+    /* Hero */
+    .hero { padding: 80px 0 96px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+      right: -120px; top: -80px; background: radial-gradient(circle at 30% 30%, #dff4f3, transparent 70%);
+      z-index: 0;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 1; }
+    .hero-text p.lead { margin: 20px 0 32px; max-width: 520px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .trust { display: flex; gap: 28px; margin-top: 40px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--slate); }
+    .trust-item .icon-box {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--mint);
+      display: grid; place-items: center; color: var(--teal);
+    }
+    .hero-visual { position: relative; }
+    .hero-img {
+      width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; border-radius: 24px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .badge-float {
+      position: absolute; background: #fff; border-radius: 16px; padding: 14px 18px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .badge-float .icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--mint); display: grid; place-items: center; color: var(--teal); }
+    .badge-float small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--teal); }
+    .badge-float strong { font-size: 15px; }
+    .badge-small { top: 24px; left: -24px; }
+    .appt-card {
+      bottom: -28px; right: 24px; width: 300px; padding: 22px;
+      flex-direction: column; align-items: stretch; gap: 12px;
+    }
+    .appt-card h3 { font-size: 17px; }
+    .appt-card p { font-size: 14px; color: var(--slate); }
+    .appt-card a { color: var(--teal); font-weight: 600; font-size: 14px; }
+
+    /* Stats */
+    .stats { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 48px 24px; text-align: center; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat .material-symbols-outlined { color: var(--teal); font-size: 32px; }
+    .stat strong { display: block; font-size: 36px; font-weight: 700; color: var(--dark); margin: 12px 0 4px; }
+    .stat span { color: var(--slate); font-size: 15px; font-weight: 600; }
+
+    /* Services */
+    .services { background: var(--bg); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(23,59,69,0.12); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-body p { color: var(--slate); font-size: 15px; }
+    .card-body .more { margin-top: auto; padding-top: 8px; color: var(--teal); font-weight: 600; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+    .services-cta { text-align: center; margin-top: 56px; }
+    .cta-box {
+      margin-top: 40px; background: linear-gradient(135deg, var(--mint), #fff);
+      border: 1px solid var(--border); border-radius: 24px; padding: 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .cta-box h3 { font-size: 24px; }
+    .cta-box p { color: var(--slate); margin-top: 6px; }
+
+    /* Why choose us */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .feature { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+    .feature .icon-box { width: 52px; height: 52px; border-radius: 16px; background: var(--mint); display: grid; place-items: center; color: var(--teal); margin-bottom: 16px; }
+    .feature h3 { font-size: 17px; margin-bottom: 8px; }
+    .feature p { color: var(--slate); font-size: 14px; }
+    .why-img { border-radius: 24px; width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+    /* Booking */
+    .booking { background: linear-gradient(135deg, var(--deep), var(--teal)); color: #fff; }
+    .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .booking h2 span { color: #dff4f3; }
+    .booking .lead { color: #dff4f3; margin-top: 16px; }
+    .booking-points { list-style: none; margin-top: 28px; display: grid; gap: 14px; }
+    .booking-points li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+    .booking-points .material-symbols-outlined { color: #dff4f3; }
+    .form-card {
+      background: #fff; color: var(--dark); border-radius: 24px; padding: 40px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    }
+    .form-card h3 { font-size: 22px; }
+    .form-card > p { color: var(--slate); font-size: 14px; margin-top: 4px; margin-bottom: 24px; }
+    form { display: grid; gap: 16px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+      font: inherit; font-size: 15px; color: var(--dark); background: #f9fcfd; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field textarea { resize: vertical; min-height: 96px; }
+    .field input:focus, .field textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(22,125,141,0.15); background: #fff; }
+    .field input::placeholder, .field textarea::placeholder { color: #94a3b8; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-card .btn { justify-content: center; width: 100%; margin-top: 8px; }
+    .form-note { font-size: 13px; color: var(--slate); text-align: center; margin-top: 12px; display: flex; gap: 6px; justify-content: center; align-items: center; }
+    .form-status { font-size: 14px; font-weight: 600; text-align: center; min-height: 20px; }
+    .form-status.ok { color: var(--teal); }
+    .form-status.err { color: #b91c1c; }
+    .btn[disabled] { opacity: .7; cursor: not-allowed; transform: none; }
+
+    /* Testimonials */
+    .reviews { background: #fff; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 18px; }
+    .review .material-symbols-outlined.quote { color: var(--teal); font-size: 36px; }
+    .review p { color: var(--slate); font-size: 15px; }
+    .reviewer { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .reviewer .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; color: var(--teal); font-weight: 700; }
+    .reviewer strong { display: block; font-size: 15px; }
+    .stars { color: #f59e0b; letter-spacing: 2px; font-size: 16px; }
+
+    /* FAQ */
+    .faq { background: var(--bg); }
+    .faq-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+    .faq-wrap h2 { margin-bottom: 16px; }
+    .faq-wrap > div > p { color: var(--slate); }
+    .faq-list { display: grid; gap: 14px; }
+    details {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    summary {
+      cursor: pointer; font-weight: 600; font-size: 16px; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .material-symbols-outlined { color: var(--teal); transition: transform .3s; }
+    details[open] summary .material-symbols-outlined { transform: rotate(180deg); }
+    details p { margin-top: 12px; color: var(--slate); font-size: 15px; }
+
+    /* Final CTA */
+    .final-cta { padding: 96px 0; text-align: center; background: #fff; }
+    .final-cta h2 { max-width: 760px; margin: 0 auto 16px; }
+    .final-cta p { color: var(--slate); max-width: 620px; margin: 0 auto 32px; }
+    .final-cta .hero-cta { justify-content: center; }
+
+    /* Footer */
+    footer { background: var(--dark); color: #dff4f3; padding: 72px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 40px; }
+    footer h4 { color: #fff; font-size: 16px; margin-bottom: 18px; }
+    footer p, footer li, footer a { font-size: 14px; color: #b6cbca; }
+    footer ul { list-style: none; display: grid; gap: 10px; }
+    footer a:hover { color: #fff; }
+    footer .brand { color: #fff; }
+    footer .brand .material-symbols-outlined { color: #dff4f3; }
+    .footer-contact li { display: flex; gap: 10px; align-items: flex-start; }
+    .footer-contact .material-symbols-outlined { font-size: 20px; color: #dff4f3; }
+    .footer-bottom {
+      margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.12); padding: 24px 0;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8fb0ad;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      h1 { font-size: 44px; }
+      h2 { font-size: 34px; }
+      .nav-links { gap: 20px; }
+      .services-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-grid, .why-grid, .booking-grid, .faq-wrap { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 56px 0; }
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+      .menu-toggle { display: block; }
+      .nav-actions .phone, .nav-actions .btn { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: #fff; flex-direction: column; gap: 0; padding: 8px 24px 16px; border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid var(--border); }
+      .nav-links a { display: block; padding: 14px 0; }
+      .nav { position: relative; }
+      .services-grid, .reviews-grid, .features, .row-2 { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .hero { padding: 48px 0 72px; }
+      .hero-img { aspect-ratio: 4 / 3.6; }
+      .badge-small { left: 12px; top: 12px; }
+      .appt-card { right: 12px; left: 12px; width: auto; bottom: -24px; }
+      .form-card { padding: 28px 22px; }
+      .cta-box { padding: 28px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .faq-wrap { gap: 32px; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 30px; }
+      .trust { gap: 16px; }
+      .stat strong { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Sticky Navigation -->
+  <header>
+    <nav class="nav">
+      <a href="#home" class="brand">
+        <span class="material-symbols-outlined">dentistry</span>
+        Veera Dentistree
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#reviews">Patient Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+919629326145" class="phone">
+          <span class="material-symbols-outlined">call</span> +91 9629326145
+        </a>
+        <a href="#booking" class="btn btn-primary btn-sm">Book Appointment</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Your smile, our priority</p>
+          <h1>Your Smile<br /><span>Care It Deserves.</span></h1>
+          <p class="lead">A healthy, beautiful smile can change the way you feel about yourself. From routine dental check-ups to advanced cosmetic treatments, we provide personalised dental care to keep your teeth healthy, bright, and confident.</p>
+          <div class="hero-cta">
+            <a href="#booking" class="btn btn-primary">
+              <span class="material-symbols-outlined">calendar_month</span> Book Your Appointment
+            </a>
+            <a href="#treatments" class="btn btn-outline">Explore Our Treatments</a>
+          </div>
+          <div class="trust">
+            <div class="trust-item">
+              <span class="icon-box"><span class="material-symbols-outlined">verified</span></span> Expert Dental Care
+            </div>
+            <div class="trust-item">
+              <span class="icon-box"><span class="material-symbols-outlined">precision_manufacturing</span></span> Advanced Technology
+            </div>
+            <div class="trust-item">
+              <span class="icon-box"><span class="material-symbols-outlined">favorite</span></span> Personalised Attention
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img class="hero-img" alt="Smiling woman with healthy natural teeth in a bright modern dental studio"
+               src="https://www.figma.com/api/mcp/asset/6305b2a0-bf54-4657-b9d4-1b3d06c95ce8.png" />
+          <div class="badge-float badge-small">
+            <span class="icon-box"><span class="material-symbols-outlined">event_available</span></span>
+            <div><small>Easy booking</small><strong>Same-Week Visits</strong></div>
+          </div>
+          <div class="badge-float appt-card">
+            <h3>Reserve your slot</h3>
+            <p>Pick a time that suits you. Our team will confirm your appointment shortly.</p>
+            <a href="#booking">Reserve your slot →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" aria-label="Clinic statistics">
+      <div class="container stats-grid">
+        <div class="stat">
+          <span class="material-symbols-outlined">groups</span>
+          <strong>145+</strong><span>Happy Patients</span>
+        </div>
+        <div class="stat">
+          <span class="material-symbols-outlined">workspace_premium</span>
+          <strong>5+</strong><span>Years of Experience</span>
+        </div>
+        <div class="stat">
+          <span class="material-symbols-outlined">medical_services</span>
+          <strong>123+</strong><span>Successful Treatments</span>
+        </div>
+        <div class="stat">
+          <span class="material-symbols-outlined">thumb_up</span>
+          <strong>98%</strong><span>Patient Satisfaction</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="treatments">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow teal">Our dental services</p>
+          <h2>Complete Dental <span>Care for Every Smile.</span></h2>
+          <p>From everyday dental care to advanced smile transformations, we offer a range of treatments designed to protect your oral health and enhance your smile.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card">
+            <img alt="Teeth cleaning and whitening treatment"
+                 src="https://www.figma.com/api/mcp/asset/de50f397-9941-4e34-98cc-ce9e9e76234e.png" />
+            <div class="card-body">
+              <h3>Teeth Cleaning &amp; Whitening</h3>
+              <p>Get rid of plaque, stains, and unwanted discolouration with professional dental cleaning and whitening treatments. Enjoy a cleaner, brighter smile.</p>
+              <a href="#booking" class="more">Know More <span class="material-symbols-outlined">arrow_forward</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img alt="Smiling woman holding a clear Invisalign aligner tray in a bright dental studio"
+                 src="https://www.figma.com/api/mcp/asset/59b0ed01-6122-49bf-9b9e-e25d75977130.png" />
+            <div class="card-body">
+              <h3>Invisalign Clear Aligners</h3>
+              <p>Straighten your teeth without traditional metal braces. Our clear aligner solutions help gradually align your teeth while keeping your treatment discreet.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img alt="Cosmetic dentistry natural smile"
+                 src="https://www.figma.com/api/mcp/asset/eae3dbb8-9acf-4ffe-97e6-ca56d40e972b.png" />
+            <div class="card-body">
+              <h3>Cosmetic Dentistry</h3>
+              <p>Enhance the appearance of your smile with personalised cosmetic dental treatments and aesthetic improvements.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img alt="Dental implants and restorative 3D scan"
+                 src="https://www.figma.com/api/mcp/asset/ca0e4513-d5ef-46d9-b3d1-7bd4a47024b1.png" />
+            <div class="card-body">
+              <h3>Dental Implants</h3>
+              <p>Restore missing or damaged teeth with advanced dental implant and restorative solutions.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img alt="General and preventive dental check-up"
+                 src="https://www.figma.com/api/mcp/asset/36d2ac4a-1f76-4e12-9bba-fe4b56c92171.png" />
+            <div class="card-body">
+              <h3>General &amp; Preventive Dentistry</h3>
+              <p>Maintain healthy teeth and gums with regular check-ups, dental examinations, and preventive treatments.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img alt="Emergency dental care and patient support"
+                 src="https://www.figma.com/api/mcp/asset/219180b7-e0c2-4ada-be99-61d320eb4d57.png" />
+            <div class="card-body">
+              <h3>Emergency Dental Care</h3>
+              <p>Get timely dental attention for sudden tooth pain, broken teeth, and unexpected dental problems.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <h3>Not Sure Which Treatment You Need?</h3>
+            <p>Talk to Our Dentist and get a personalised recommendation.</p>
+          </div>
+          <a href="#booking" class="btn btn-primary">
+            <span class="material-symbols-outlined">chat</span> Talk to Our Dentist
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="about">
+      <div class="container why-grid">
+        <div>
+          <p class="eyebrow teal">Why choose us</p>
+          <h2>Your Comfort Comes First.<br /><span>Your Smile Comes Next.</span></h2>
+          <p class="lead" style="margin:20px 0 32px;">We believe dental care should be comfortable, personalised, and stress-free. Our approach combines professional expertise, modern dental technology, and genuine care to make every visit a positive experience.</p>
+          <img class="why-img" alt="Calm modern reception lounge at SmileCare Dental Studio"
+               src="https://www.figma.com/api/mcp/asset/7da8cc6e-82a6-4a08-9fbb-f2e9d0cdead5.png" />
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="icon-box"><span class="material-symbols-outlined">stethoscope</span></div>
+            <h3>Experienced Dental Professionals</h3>
+            <p>Care guided by dental expertise and attention to detail.</p>
+          </div>
+          <div class="feature">
+            <div class="icon-box"><span class="material-symbols-outlined">biotech</span></div>
+            <h3>Modern Dental Technology</h3>
+            <p>Modern equipment and techniques for effective dental care.</p>
+          </div>
+          <div class="feature">
+            <div class="icon-box"><span class="material-symbols-outlined">person_heart</span></div>
+            <h3>Patient-Centred Approach</h3>
+            <p>Every treatment plan is designed around individual dental needs.</p>
+          </div>
+          <div class="feature">
+            <div class="icon-box"><span class="material-symbols-outlined">spa</span></div>
+            <h3>Comfortable Environment</h3>
+            <p>A welcoming and hygienic environment designed to make you feel at ease.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form (one part of the page) -->
+    <section class="booking" id="booking">
+      <div class="container booking-grid">
+        <div>
+          <p class="eyebrow" style="color:#dff4f3;">Easy booking</p>
+          <h2>Ready to Give Your<br /><span>Smile a Fresh Start?</span></h2>
+          <p class="lead">Book your consultation today and take the first step towards better oral health.</p>
+          <ul class="booking-points">
+            <li><span class="material-symbols-outlined">check_circle</span> Quick Appointment Booking</li>
+            <li><span class="material-symbols-outlined">check_circle</span> Personalised Dental Care</li>
+            <li><span class="material-symbols-outlined">check_circle</span> Friendly Patient Support</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <h3>Quick Appointment Booking</h3>
+          <p>Fill in your details and our team will contact you shortly.</p>
+          <form id="appointmentForm" novalidate>
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your full name" required />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 98400 00000" required />
+              </div>
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="date">Preferred Appointment Date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="message">Message (Optional)</label>
+              <textarea id="message" name="message" placeholder="Share any dental concerns or preferred time of day..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span class="material-symbols-outlined">event_available</span> Book My Appointment
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+          <p class="form-note">
+            <span class="material-symbols-outlined" style="font-size:16px;">lock</span>
+            Your information will be kept private and confidential.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Reviews -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow teal">Patient experiences</p>
+          <h2>Real Smiles. <span>Real Stories. Real Happiness.</span></h2>
+          <p>Hear from patients who have trusted us with their smiles and found a more confident self along the way.</p>
+        </div>
+        <div class="reviews-grid">
+          <div class="review">
+            <span class="material-symbols-outlined quote">format_quote</span>
+            <div class="stars">★★★★★</div>
+            <p>The dentist was very friendly and explained every step of the treatment clearly. The entire process felt calm and well planned.</p>
+            <div class="reviewer"><div class="avatar">A</div><div><strong>Happy Patient</strong><span style="font-size:13px;color:var(--slate);">5.0 Rating</span></div></div>
+          </div>
+          <div class="review">
+            <span class="material-symbols-outlined quote">format_quote</span>
+            <div class="stars">★★★★★</div>
+            <p>The clinic made me feel completely comfortable. The staff were supportive, and they answered all my questions patiently.</p>
+            <div class="reviewer"><div class="avatar">R</div><div><strong>Happy Patient</strong><span style="font-size:13px;color:var(--slate);">5.0 Rating</span></div></div>
+          </div>
+          <div class="review">
+            <span class="material-symbols-outlined quote">format_quote</span>
+            <div class="stars">★★★★★</div>
+            <p>The clinic is clean, and the doctor takes time to understand the problem before suggesting any approach.</p>
+            <div class="reviewer"><div class="avatar">S</div><div><strong>Happy Patient</strong><span style="font-size:13px;color:var(--slate);">5.0 Rating</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container faq-wrap">
+        <div>
+          <p class="eyebrow teal">Frequently asked questions</p>
+          <h2>Everything You Need to Know <span>About Your Dental Care.</span></h2>
+          <p>Have questions about your dental health? Find answers to some of the most common questions below.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How often should I visit the dentist? <span class="material-symbols-outlined">expand_more</span></summary>
+            <p>It is generally recommended to visit your dentist every six months for a regular check-up and professional cleaning.</p>
+          </details>
+          <details>
+            <summary>Is professional teeth cleaning painful? <span class="material-symbols-outlined">expand_more</span></summary>
+            <p>Professional cleaning is usually comfortable. If you have sensitivity, let our team know so they can adjust the treatment for you.</p>
+          </details>
+          <details>
+            <summary>What are Invisalign clear aligners? <span class="material-symbols-outlined">expand_more</span></summary>
+            <p>Clear aligners are removable, custom-made trays that gradually move your teeth into place without traditional metal braces.</p>
+          </details>
+          <details>
+            <summary>How long does teeth whitening last? <span class="material-symbols-outlined">expand_more</span></summary>
+            <p>Results vary with diet and oral hygiene, but whitening treatments typically last several months with good care.</p>
+          </details>
+          <details>
+            <summary>Are dental implants a permanent solution? <span class="material-symbols-outlined">expand_more</span></summary>
+            <p>With proper care and regular check-ups, dental implants are designed to be a long-lasting solution for missing teeth.</p>
+          </details>
+          <details>
+            <summary>Do you provide emergency dental treatment? <span class="material-symbols-outlined">expand_more</span></summary>
+            <p>Yes. Call us for sudden tooth pain, broken teeth, or other urgent dental problems, and we will arrange timely attention.</p>
+          </details>
+          <details>
+            <summary>How can I book an appointment? <span class="material-symbols-outlined">expand_more</span></summary>
+            <p>Use the booking form on this page, or call <a href="tel:+919629326145" style="color:var(--teal);font-weight:600;">+91 9629326145</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+      <div class="container">
+        <p class="eyebrow teal">Contact our clinic</p>
+        <h2>Your Perfect Smile Starts <span>with One Appointment.</span></h2>
+        <p>Take the first step towards healthier teeth and a more confident smile. Our friendly dental team is ready to help.</p>
+        <div class="hero-cta">
+          <a href="#booking" class="btn btn-primary"><span class="material-symbols-outlined">calendar_month</span> Book Your Appointment</a>
+          <a href="tel:+919629326145" class="btn btn-outline"><span class="material-symbols-outlined">call</span> +91 9629326145</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><span class="material-symbols-outlined">dentistry</span> SmileCare Dental Studio</div>
+          <p style="margin-top:16px;max-width:320px;">Healthy teeth, confident smiles, and happier lives begin with the right dental care. Let us help you maintain a beautiful smile at every stage of life.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#treatments">Our Treatments</a></li>
+            <li><a href="#booking">Contact Us</a></li>
+            <li><a href="#treatments">Our Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#treatments">Dental Implants</a></li>
+            <li><a href="#treatments">General Dentistry</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Information</h4>
+          <ul class="footer-contact">
+            <li><span class="material-symbols-outlined">call</span> Phone: +91 XXXXX XXXXX</li>
+            <li><span class="material-symbols-outlined">mail</span> Email: info@yourclinic.com</li>
+            <li><span class="material-symbols-outlined">location_on</span> Address: Your Clinic Address, Tamil Nadu.</li>
+          </ul>
+          <h4 style="margin-top:24px;">Working Hours</h4>
+          <ul>
+            <li>Monday – Saturday: 9:00 AM – 8:00 PM</li>
+            <li>Sunday: By Appointment</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SmileCare Dental Studio. All Rights Reserved.</span>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Mobile menu toggle ----
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // ---- Appointment form -> Google Apps Script ----
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuBsZuSxwqUfwcW1Wd85XW058Pv3BK2K8PTG8zWC_z3A8cu6-TkBjTCFIeLKnUhgM2/exec';
+
+    const form = document.getElementById('appointmentForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('formStatus');
+
+    function setStatus(text, type) {
+      statusEl.textContent = text;
+      statusEl.className = 'form-status ' + (type || '');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('');
+
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        date: form.date.value,
+        message: form.message.value.trim()
+      };
+
+      if (!data.name || !data.email || !data.phone || !data.date) {
+        setStatus('Please fill in name, email, phone and appointment date.', 'err');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        setStatus('Please enter a valid email address.', 'err');
+        return;
+      }
+
+      const params = new URLSearchParams(data).toString();
+      submitBtn.disabled = true;
+      const originalLabel = submitBtn.innerHTML;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + '?' + params, { method: 'GET', redirect: 'follow' });
+        const result = await res.json();
+        if (result.success) {
+          setStatus('Thank you! Your appointment request has been received. We will contact you shortly.', 'ok');
+          form.reset();
+        } else {
+          setStatus('Something went wrong: ' + (result.error || 'please try again.'), 'err');
+        }
+      } catch (err) {
+        setStatus('Could not send your request. Please check your connection and try again.', 'err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalLabel;
+      }
+    });
+
+    // Prevent past dates
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+  </script>
+</body>
+</html>
